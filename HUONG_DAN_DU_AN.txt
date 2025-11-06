@@ -1,0 +1,378 @@
+================================================================================
+    HƯỚNG DẪN DỰ ÁN PHÂN LOẠI MÔI TRƯỜNG SỐNG CỦA NẤM
+    Sử dụng 3 phương pháp Machine Learning
+================================================================================
+
+Ngày cập nhật: 06/11/2025
+Tác giả: Dự án Machine Learning - Phân loại môi trường sống của Nấm
+
+================================================================================
+MỤC LỤC
+================================================================================
+I.  NGUỒN DỮ LIỆU VÀ CÁCH LẤY DỮ LIỆU
+II. TỔ CHỨC VÀ CẤU TRÚC DỮ LIỆU
+III. CÁC KỊCH BẢN THỰC NGHIỆM
+IV. KẾT QUẢ VÀ ĐÁNH GIÁ
+V. HƯỚNG DẪN
+
+================================================================================
+I. NGUỒN DỮ LIỆU VÀ CÁCH LẤY DỮ LIỆU
+================================================================================
+
+1.1. THÔNG TIN NGUỒN DỮ LIỆU
+------------------------------------------------------------
+Dataset: Secondary Mushroom Data
+Tác giả: Dennis Wagner, D.Heider, Georges Hattab
+Ngày phát hành: 05 September 2020
+
+1.2. LIÊN KẾT TẢI DỮ LIỆU
+------------------------------------------------------------
+https://archive.ics.uci.edu/dataset/848/secondary+mushroom+dataset
+
+File dữ liệu trong dự án:
+- data/secondary_data.csv (dữ liệu chính)
+
+1.3. CÁCH TẢI VÀ SỬ DỤNG DỮ LIỆU
+------------------------------------------------------------
+Trong dự án:
+```python
+import pandas as pd
+data_path = 'data/secondary_data.csv'
+df = pd.read_csv(data_path, sep=';')  # Lưu ý: separator là ';'
+```
+
+Lưu ý:
+- File CSV sử dụng dấu CHẤM PHẨY (;) làm separator, KHÔNG phải dấu phẩy (,)
+- Có script hỗ trợ: scripts/replace_semicolon.py để chuyển đổi separator
+
+================================================================================
+II. TỔ CHỨC VÀ CẤU TRÚC DỮ LIỆU
+================================================================================
+
+2.1. CẤU TRÚC DỮ LIỆU
+------------------------------------------------------------
+Tổng quan:
+- Số bản ghi: 61,069 mushrooms
+- Số thuộc tính: 20 attributes (17 nominal, 3 numerical)
+- Số loài: 173 species (353 mushrooms per species)
+- File format: CSV với separator ';'
+
+2.2. CÁC THUỘC TÍNH (FEATURES)
+------------------------------------------------------------
+
+A. Thuộc tính ĐỊNH LƯỢNG (Numerical):
+   1. cap-diameter    : Đường kính mũ nấm (cm)
+   2. stem-height     : Chiều cao cọng (cm)
+   3. stem-width      : Độ rộng cọng (mm)
+
+B. Thuộc tính ĐỊNH TÍNH (Categorical):
+   1. class               : Độc tính (p=poisonous, e=edible)
+   2. cap-shape           : Hình dạng mũ (b,c,x,f,s,p,o)
+   3. cap-surface         : Bề mặt mũ (i,g,y,s,h,l,k,t,w,e)
+   4. cap-color           : Màu mũ (n,b,g,r,p,u,e,w,y,l,o,k)
+   5. does-bruise-bleed   : Có bầm/chảy máu (t=yes, f=no)
+   6. gill-attachment     : Cách gắn lá (a,x,d,e,s,p,f,?)
+   7. gill-spacing        : Khoảng cách lá (c,d,f)
+   8. gill-color          : Màu lá (như cap-color + f)
+   9. stem-root           : Gốc cọng (b,s,c,u,e,z,r)
+   10. stem-surface       : Bề mặt cọng (như cap-surface + f)
+   11. stem-color         : Màu cọng (như cap-color + f)
+   12. veil-type          : Loại màng (p,u) - Constant, sẽ bị loại
+   13. veil-color         : Màu màng (như cap-color + f)
+   14. has-ring           : Có vòng (t=yes, f=no)
+   15. ring-type          : Loại vòng (c,e,r,g,l,p,s,z,y,m,f,?)
+   16. spore-print-color  : Màu bào tử (như cap-color)
+   17. season             : Mùa (s,u,a,w)
+
+C. TARGET (Biến phân loại):
+   habitat: Môi trường sống (8 classes)
+   - d: debris (rác thải)      - ~44,209 mẫu (72.4%)
+   - g: grasses (cỏ)           - ~7,943 mẫu (13.0%)
+   - l: leaves (lá)            - ~3,168 mẫu (5.2%)
+   - m: meadows (đồng cỏ)      - ~2,920 mẫu (4.8%)
+   - h: heaths (bụi rậm)       - ~2,001 mẫu (3.3%)
+   - p: paths (đường mòn)      - ~360 mẫu (0.6%)
+   - w: waste (chất thải)      - ~353 mẫu (0.6%)
+   - u: urban (đô thị)         - ~115 mẫu (0.2%)
+
+================================================================================
+III. CÁC KỊCH BẢN THỰC NGHIỆM
+================================================================================
+
+3.1. KỊCH BẢN 1: K-NEAREST NEIGHBORS (KNN)
+------------------------------------------------------------
+Mô tả:
+- Thuật toán lazy learning, không cần training
+- Dự đoán dựa trên k neighbors gần nhất
+- Sử dụng khoảng cách Euclidean
+
+Các thí nghiệm:
+A. Experiment KNN-1: k=3
+   - Mục đích: Test với k nhỏ (high variance, low bias)
+   - Thời gian: ~2-3 phút
+   
+B. Experiment KNN-2: k=5
+   - Mục đích: k trung bình (balanced)
+   - Thời gian: ~2-3 phút
+   
+C. Experiment KNN-3: k=7
+   - Mục đích: k lớn hơn (lower variance)
+   - Thời gian: ~3-4 phút
+   
+D. Experiment KNN-4: k=9
+   - Mục đích: Test k rất lớn (high bias, low variance)
+   - Thời gian: ~3-4 phút
+
+Kết quả mong đợi:
+- Accuracy: 60-80%
+- Best k: thường là 5 hoặc 7
+- Dominant class (d) được predict tốt
+- Minority classes (p, w, u) khó predict
+
+3.2. KỊCH BẢN 2: MULTILAYER PERCEPTRON (MLP)
+------------------------------------------------------------
+Mô tả:
+- Neural network với 1 hidden layer
+- ReLU activation cho hidden layer
+- Softmax activation cho output layer
+- Backpropagation + Gradient Descent
+
+Architecture:
+```
+Input (300+) → Hidden (64/128/256) → Output (8)
+             ReLU                  Softmax
+```
+Các thí nghiệm:
+A. Experiment MLP-1: hidden_size=64
+   - Hyperparameters:
+     * Hidden neurons: 64
+     * Learning rate: 0.01
+     * Epochs: 100
+     * Batch size: 32
+   - Thời gian: ~5-7 phút
+   
+B. Experiment MLP-2: hidden_size=128
+   - Hyperparameters:
+     * Hidden neurons: 128
+     * Learning rate: 0.01
+     * Epochs: 100
+     * Batch size: 32
+   - Thời gian: ~7-10 phút
+   
+C. Experiment MLP-3: hidden_size=256
+   - Hyperparameters:
+     * Hidden neurons: 256
+     * Learning rate: 0.01
+     * Epochs: 100
+     * Batch size: 32
+   - Thời gian: ~10-15 phút
+
+Kết quả mong đợi:
+- Accuracy: 70-85%
+- Best hidden_size: 128 hoặc 256
+- Overfitting có thể xảy ra với hidden_size lớn
+- Training loss giảm dần theo epochs
+
+3.3. KỊCH BẢN 3: SUPPORT VECTOR MACHINE (SVM)
+------------------------------------------------------------
+Mô tả:
+- Linear SVM với One-vs-Rest strategy
+- Hinge loss function
+- Gradient Descent optimization
+- L2 regularization
+
+Strategy:
+- Train 8 binary classifiers (một cho mỗi class)
+- Mỗi classifier: "class i" vs "not class i"
+- Prediction: class có decision value cao nhất
+
+Các thí nghiệm:
+A. Experiment SVM-1: Baseline
+   - Hyperparameters:
+     * Learning rate: 0.001
+     * Lambda (C=1/lambda): 0.01
+     * Epochs: 1000
+   - Thời gian: ~10-15 phút
+   
+B. Experiment SVM-2: Higher regularization
+   - Hyperparameters:
+     * Learning rate: 0.001
+     * Lambda: 0.1 (stronger regularization)
+     * Epochs: 1000
+   - Thời gian: ~10-15 phút
+   
+C. Experiment SVM-3: More epochs
+   - Hyperparameters:
+     * Learning rate: 0.001
+     * Lambda: 0.01
+     * Epochs: 2000
+   - Thời gian: ~20-30 phút
+
+Kết quả mong đợi:
+- Accuracy: 65-80%
+- Training time: Lâu nhất trong 3 algorithms
+- Phù hợp với high-dimensional data
+- Có thể underfitting với imbalanced data
+
+3.4. SO SÁNH VÀ ĐÁNH GIÁ
+------------------------------------------------------------
+Metrics được sử dụng:
+1. Accuracy: Tỷ lệ dự đoán đúng tổng thể
+2. Precision: Độ chính xác cho từng class
+3. Recall: Độ phủ cho từng class
+4. F1-Score: Trung bình điều hòa của Precision và Recall
+5. Confusion Matrix: Ma trận nhầm lẫn 8x8
+
+Visualization:
+1. Comparison Bar Chart:
+   - So sánh accuracy của 3 algorithms
+   - Hiển thị với các hyperparameters khác nhau
+   
+2. Confusion Matrices:
+   - 3 ma trận 8x8 (một cho mỗi algorithm)
+   - Heatmap với color scale
+   - Annotations hiển thị số lượng
+
+3. Classification Reports:
+   - Chi tiết Precision, Recall, F1 cho từng class
+   - Support (số mẫu) cho mỗi class
+   - Macro và weighted averages
+
+================================================================================
+IV. KẾT QUẢ VÀ ĐÁNH GIÁ
+================================================================================
+
+4.1. FILES KẾT QUẢ
+------------------------------------------------------------
+Sau khi chạy, các files sau được tạo trong thư mục models/:
+
+1. comparison_results.png
+   - Bar chart so sánh accuracy
+   - Size: ~100-200 KB
+   - Format: PNG, 300 DPI
+   - Dimensions: 10x6 inches
+
+2. confusion_matrices.png
+   - 3 heatmaps 8x8
+   - Size: ~200-300 KB
+   - Format: PNG, 300 DPI
+   - Dimensions: 18x5 inches
+
+3. Console output:
+   - Classification reports cho cả 3 algorithms
+   - Training progress logs
+   - Execution time cho mỗi bước
+
+================================================================================
+V. HƯỚNG DẪN SỬ DỤNG
+================================================================================
+
+5.1. REQUIREMENTS
+------------------------------------------------------------
+Python version: 3.8+
+
+Required packages:
+- numpy==1.24.3
+- pandas==2.0.3
+- matplotlib==3.7.2
+- seaborn==0.12.2
+- scikit-learn==1.3.0 (chỉ cho preprocessing và evaluation)
+- jupyter==1.0.0
+
+Install:
+```
+pip install -r requirements.txt
+```
+
+5.2. CHẠY DỰ ÁN
+------------------------------------------------------------
+Bước 1: Clone/Download dự án
+```
+cd ML-REPORT-MUSHROOM4
+```
+
+Bước 2: Kiểm tra dữ liệu có sẵn
+```
+dir data
+```
+Phải có file: secondary_data.csv
+
+Bước 3: Chạy notebook
+```
+jupyter notebook modelfn1.ipynb
+```
+
+Hoặc mở trong IDE:
+- PyCharm: Right-click → Run All Cells
+- VS Code: Open → Select Jupyter kernel → Run All
+
+Bước 4: Xem kết quả
+- Check console output cho classification reports
+- Check models/ folder cho visualizations
+
+5.3. CHẠY TỪNG THUẬT TOÁN RIÊNG LẺ
+------------------------------------------------------------
+Nếu muốn chỉ chạy 1 algorithm:
+
+A. Chỉ chạy KNN:
+   - Open notebook
+   - Run cells từ đầu đến section KNN
+   - Skip MLP và SVM sections
+
+B. Chỉ chạy MLP:
+   - Run preprocessing cells
+   - Jump to MLP section
+   - Run MLP cells only
+
+C. Chỉ chạy SVM:
+   - Run preprocessing cells
+   - Jump to SVM section
+   - Run SVM cells only
+
+5.4. CUSTOM EXPERIMENTS
+------------------------------------------------------------
+Để thử nghiệm với hyperparameters khác:
+
+KNN - Thay đổi k:
+```python
+k_values = [3, 5, 7, 9, 11, 15]  # Thêm giá trị mới
+for k in k_values:
+    knn = KNN(k=k)
+    knn.fit(X_train, y_train)
+    y_pred = knn.predict(X_test)
+    print(f"k={k}, Accuracy: {accuracy_score(y_test, y_pred):.4f}")
+```
+
+MLP - Thay đổi architecture:
+```python
+configs = [
+    {'hidden_size': 64, 'epochs': 100},
+    {'hidden_size': 128, 'epochs': 100},
+    {'hidden_size': 256, 'epochs': 150},
+    {'hidden_size': 512, 'epochs': 200},  # Thêm config mới
+]
+for config in configs:
+    mlp = MLP(input_size=X_train.shape[1], 
+              hidden_size=config['hidden_size'],
+              output_size=8, lr=0.01)
+    mlp.train(X_train, y_train_onehot, epochs=config['epochs'])
+    ...
+```
+
+SVM - Thay đổi parameters:
+```python
+configs = [
+    {'learning_rate': 0.001, 'lambda_param': 0.01, 'epochs': 1000},
+    {'learning_rate': 0.0001, 'lambda_param': 0.1, 'epochs': 2000},  # Mới
+]
+for config in configs:
+    svm = OneVsRestSVM(n_classes=8, **config)
+    svm.fit(X_train, y_train)
+    ...
+```
+
+================================================================================
+HẾT
+================================================================================
+
+Last updated: 06/11/2025
