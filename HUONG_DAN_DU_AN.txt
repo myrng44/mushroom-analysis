@@ -1,10 +1,12 @@
 ================================================================================
-    HƯỚNG DẪN DỰ ÁN PHÂN LOẠI MÔI TRƯỜNG SỐNG CỦA NẤM
+    THÔNG TIN VÀ HƯỚNG DẪN MÔ HÌNH PHÂN LOẠI MÔI TRƯỜNG SỐNG CỦA NẤM
     Sử dụng 3 phương pháp Machine Learning
 ================================================================================
 
-Ngày cập nhật: 06/11/2025
-Tác giả: Dự án Machine Learning - Phân loại môi trường sống của Nấm
+Thành viên nhóm và phân công thực hiện:
+- Nguyễn Văn Bắc (MSSV: 23000094) - Tiền xử lý dữ liệu (clean, encode, split, normalize, pca, lda)
+- Vũ Trung Hiếu (MSSV: 23000) - Phương pháp KNN (implement KNN trên tập dữ liệu đã xử lý)
+- Dương Đức Chính (MSSV: 87654321) - Phương pháp MLP (implement MLP trên tập dữ liệu đã xử lý)
 
 ================================================================================
 MỤC LỤC
@@ -375,4 +377,4 @@ for config in configs:
 HẾT
 ================================================================================
 
-Last updated: 06/11/2025
+Last updated: 11/11/2025

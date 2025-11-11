@@ -4,22 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="64525dba-0f33-4f15-92e7-85dbd7511090" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/ML-REPORT-MUSHROOM4.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.agent.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask2agent.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.edit.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/csv-editor.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/material_theme_project_new.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    <list default="true" id="64525dba-0f33-4f15-92e7-85dbd7511090" name="Changes" comment="Add initial project configuration files and data processing scripts&#10;&#10;- Created VCS configuration in vcs.xml&#10;- Added requirements.txt for project dependencies&#10;- Introduced data processing scripts: sanity_preproc.py and replace_semicolon.py&#10;- Implemented model testing scripts: test_model.py and test_models_debug.py&#10;- Included project documentation in HUONG_DAN_DU_AN.txt&#10;- Established XML configuration files for project settings and inspections">
       <change afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/analyze_nb.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/HUONG_DAN_DU_AN.txt" beforeDir="false" afterPath="$PROJECT_DIR$/HUONG_DAN_DU_AN.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/modelfn1.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/modelfn1.ipynb" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,6 +25,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;myrng44&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/myrng44/mushroom-analysis.git&quot;,
+    &quot;accountId&quot;: &quot;461011fd-0c85-4148-8667-cd87b927f365&quot;
+  }
+}</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/data/secondary_data_commas.csv" root0="FORCE_HIGHLIGHTING" />
   </component>
@@ -92,10 +93,34 @@
       <workItem from="1762355212035" duration="11293000" />
       <workItem from="1762367020767" duration="3075000" />
       <workItem from="1762391868363" duration="558000" />
+      <workItem from="1762397026984" duration="1135000" />
+      <workItem from="1762398182000" duration="380000" />
+      <workItem from="1762422688760" duration="933000" />
+      <workItem from="1762424085603" duration="3165000" />
+      <workItem from="1762427505982" duration="9890000" />
+      <workItem from="1762619027476" duration="61000" />
+      <workItem from="1762709967029" duration="137000" />
+      <workItem from="1762759278202" duration="5142000" />
+      <workItem from="1762772089894" duration="75000" />
+      <workItem from="1762774057795" duration="4557000" />
+      <workItem from="1762855528944" duration="8485000" />
     </task>
+    <task id="LOCAL-00001" summary="Add initial project configuration files and data processing scripts&#10;&#10;- Created VCS configuration in vcs.xml&#10;- Added requirements.txt for project dependencies&#10;- Introduced data processing scripts: sanity_preproc.py and replace_semicolon.py&#10;- Implemented model testing scripts: test_model.py and test_models_debug.py&#10;- Included project documentation in HUONG_DAN_DU_AN.txt&#10;- Established XML configuration files for project settings and inspections">
+      <option name="closed" value="true" />
+      <created>1762397161553</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1762397161553</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Add initial project configuration files and data processing scripts&#10;&#10;- Created VCS configuration in vcs.xml&#10;- Added requirements.txt for project dependencies&#10;- Introduced data processing scripts: sanity_preproc.py and replace_semicolon.py&#10;- Implemented model testing scripts: test_model.py and test_models_debug.py&#10;- Included project documentation in HUONG_DAN_DU_AN.txt&#10;- Established XML configuration files for project settings and inspections" />
+    <option name="LAST_COMMIT_MESSAGE" value="Add initial project configuration files and data processing scripts&#10;&#10;- Created VCS configuration in vcs.xml&#10;- Added requirements.txt for project dependencies&#10;- Introduced data processing scripts: sanity_preproc.py and replace_semicolon.py&#10;- Implemented model testing scripts: test_model.py and test_models_debug.py&#10;- Included project documentation in HUONG_DAN_DU_AN.txt&#10;- Established XML configuration files for project settings and inspections" />
   </component>
 </project>
